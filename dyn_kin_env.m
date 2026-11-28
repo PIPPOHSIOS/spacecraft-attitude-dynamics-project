@@ -469,7 +469,7 @@ HS.seed_sigma_b_noise = randi([0 2^32], 2, 1);
 % Check if the RSS of the deviations is within the range defined by the
 % accuracy of the sensor
 HS.sigma_bias_max = HS.bias_max / sqrt(3);
-if sqrt(HS.sigma_bias_max^2 + HS.sigma_w_noise^2 + HS.sigma_b_noise^2) >= HS.sigma
+if sqrt(HS.sigma_bias_max^2 + HS.sigma_w_noise^2 + HS.sigma_b_noise^2) > HS.sigma
     error("Accuracy RSS exceeds the accuracy reported on the datasheet of the horizon sensor");
 end
 
@@ -534,7 +534,7 @@ SS.seed_sigma_b_noise = randi([0 2^32], 2, 1);
 % Check if the RSS of the deviations is within the range defined by the
 % accuracy of the sensor
 SS.sigma_bias_max = SS.bias_max / sqrt(3);
-if sqrt(SS.sigma_bias_max^2 + SS.sigma_w_noise^2 + SS.sigma_b_noise^2) >= SS.sigma
+if sqrt(SS.sigma_bias_max^2 + SS.sigma_w_noise^2 + SS.sigma_b_noise^2) > SS.sigma
     error("Accuracy RSS exceeds the accuracy reported on the datasheet of the Sun sensor");
 end
 
@@ -648,7 +648,8 @@ end
 % Horizon sensor outputs
 % Ideal measure
 angles_HS = out.angles_HS.Data';
-angles_HS_m = out.angles_HS_m;
+angles_HS_m = out.angles_HS_m.Data';
+time_angles_HS_m = out.angles_HS_m.Time;
 
 % Plot the results
 % Plot angular velocity components in three different subplots, one for
@@ -941,7 +942,8 @@ figure;
 plot(time, angles_HS(1, :), ...
     time, angles_HS(2, :), 'LineWidth', 1.5);
 hold on;
-plot(angles_HS_m, 'LineWidth', 1.5);
+plot(time_angles_HS_m, angles_HS_m(1, :), ...
+    time_angles_HS_m, angles_HS_m(2, :), 'LineWidth', 1.5);
 grid on;
 xlabel('Time [s]');
 ylabel('Angle [rad]');
