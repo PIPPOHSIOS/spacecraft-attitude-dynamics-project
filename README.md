@@ -2,6 +2,6 @@
 Spacecraft attitude dynamics modelling
 
 Project members: 
-- Capozza Giulia
-- Gatto Andrea
+- [Giulia Capozza](https://github.com/PIPPOHSIOS)
+- [Andrea Gatto](https://github.com/babajaga1039)
 - & two other members
