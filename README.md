@@ -1,2 +1,2 @@
-# spacecraft-attitude-dynamics-lab
+# spacecraft-attitude-dynamics-project
 Spacecraft attitude dynamics modelling
